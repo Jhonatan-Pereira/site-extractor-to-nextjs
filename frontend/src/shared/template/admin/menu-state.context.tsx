@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 export type MenuMode = "expanded" | "mini" | "mobile-open" | "mobile-closed";
 
@@ -69,10 +69,7 @@ export function MenuStateProvider({ children }: { children: ReactNode }) {
   const openOnMobile = () => isMobile && setModeState("mobile-open");
   const closeOnMobile = () => isMobile && setModeState("mobile-closed");
 
-  const value = useMemo<MenuStateValue>(
-    () => ({ mode, isMobile, setMode, toggle, openOnMobile, closeOnMobile }),
-    [mode, isMobile],
-  );
+  const value: MenuStateValue = { mode, isMobile, setMode, toggle, openOnMobile, closeOnMobile };
 
   return <MenuStateContext.Provider value={value}>{children}</MenuStateContext.Provider>;
 }

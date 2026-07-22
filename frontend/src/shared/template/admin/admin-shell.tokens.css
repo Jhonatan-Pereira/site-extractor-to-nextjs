@@ -16,6 +16,11 @@
   --shell-footer-bg: transparent;
   --shell-border: rgb(236 239 241);
   --shell-text: rgb(15 23 42);
+  --shell-muted: rgb(96 125 139);
+  --shell-muted-strong: rgb(84 110 122);
+  --shell-heading: rgb(38 50 56);
+  --shell-hover: rgba(96, 125, 139, 0.1);
+  --shell-active-press: rgba(96, 125, 139, 0.3);
 
   --shell-font-family: Roboto, sans-serif;
   --shell-font-size-base: 16px;

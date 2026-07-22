@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { AdminPageHeader } from "./admin-page-header.component";
 import { Footer } from "./footer.component";
 import { Menu } from "./menu.component";
 import { MenuToggle } from "./menu-toggle.component";
@@ -8,117 +9,45 @@ import { TopBar } from "./top-bar.component";
 import { useMenuState } from "./use-menu-state.hook";
 
 export function AdminShell({ children }: { children: ReactNode }) {
-  const { mode, isMobile, closeOnMobile } = useMenuState();
-
-  const asideWidth =
-    mode === "expanded" || mode === "mobile-open"
-      ? "var(--shell-aside-w-expanded)"
-      : mode === "mini"
-        ? "var(--shell-aside-w-mini)"
-        : "0px";
-
-  const showOverlay = isMobile && mode === "mobile-open";
+  const { mode, isMobile } = useMenuState();
+  const isMenuOpen = !isMobile || mode === "mobile-open";
 
   return (
     <div
+      className="min-h-screen bg-[var(--shell-bg)] text-[var(--shell-text)]"
       style={{
-        minHeight: "100vh",
-        background: "var(--shell-bg)",
-        color: "var(--shell-text)",
         fontFamily: "var(--shell-font-family)",
         fontSize: "var(--shell-font-size-base)",
       }}
     >
       <aside
+        className="fixed inset-y-4 left-4 z-30 w-72 overflow-hidden rounded-xl border border-[var(--shell-border)] bg-[var(--shell-aside-bg)] text-[var(--shell-aside-text)] shadow-sm transition-transform duration-300"
         style={{
-          position: "fixed",
-          top: "1rem",
-          left: "1rem",
-          bottom: "1rem",
-          width: asideWidth,
-          background: "var(--shell-aside-bg)",
-          color: "var(--shell-aside-text)",
-          border: "1px solid var(--shell-border)",
-          borderRadius: "0.75rem",
-          boxShadow: "0 1px 3px rgba(15, 23, 42, 0.08)",
-          overflow: "hidden",
-          transition: "width 200ms ease, transform 200ms ease",
-          transform: isMobile && mode === "mobile-closed" ? "translateX(calc(-100% - 1rem))" : "translateX(0)",
-          zIndex: 30,
+          height: "calc(100vh - 32px)",
+          transform: isMenuOpen ? "translateX(0)" : "translateX(-20rem)",
         }}
       >
         <Menu />
       </aside>
 
-      {showOverlay && (
-        <button
-          aria-label="Fechar menu"
-          onClick={closeOnMobile}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(15, 23, 42, 0.35)",
-            border: 0,
-            padding: 0,
-            zIndex: 25,
-          }}
-        />
-      )}
-
       <div
-        style={{
-          marginLeft: isMobile ? 0 : "calc(var(--shell-aside-w-expanded) + 2rem)",
-          transition: "margin-left 200ms ease",
-          minHeight: "100vh",
-          display: "flex",
-          flexDirection: "column",
-          padding: "1rem",
-        }}
+        className="flex min-h-screen flex-col p-4 transition-[margin-left] duration-300"
+        style={{ marginLeft: isMobile ? "0px" : "20rem" }}
       >
-        <header
-          style={{
-            position: "sticky",
-            top: 0,
-            background: "var(--shell-topbar-bg)",
-            color: "var(--shell-topbar-text)",
-            display: "flex",
-            alignItems: "center",
-            zIndex: 20,
-          }}
-        >
+        <header className="sticky top-0 z-20 flex items-center bg-[var(--shell-topbar-bg)] text-[var(--shell-topbar-text)]">
           {isMobile ? <MenuToggle /> : null}
-          <TopBar />
+          <TopBar>
+            <AdminPageHeader />
+          </TopBar>
         </header>
 
         <main
-          style={{
-            flex: 1,
-            paddingTop: "var(--shell-main-py)",
-            paddingBottom: "var(--shell-main-py)",
-            paddingLeft: "var(--shell-main-px)",
-            paddingRight: "var(--shell-main-px)",
-          }}
+          className="flex-1 px-[var(--shell-main-px)] py-[var(--shell-main-py)]"
         >
-          <div
-            style={{
-              maxWidth: "var(--shell-main-max-w)",
-              marginLeft: "auto",
-              marginRight: "auto",
-            }}
-          >
-            {children}
-          </div>
+          <div className="mx-auto max-w-[var(--shell-main-max-w)]">{children}</div>
         </main>
 
-        <footer
-          style={{
-            height: "var(--shell-footer-h)",
-            background: "var(--shell-footer-bg)",
-            borderTop: "1px solid transparent",
-            display: "flex",
-            alignItems: "center",
-          }}
-        >
+        <footer className="flex h-[var(--shell-footer-h)] items-center bg-[var(--shell-footer-bg)]">
           <Footer />
         </footer>
       </div>

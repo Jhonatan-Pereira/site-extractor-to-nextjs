@@ -5,17 +5,8 @@ type LogoProps = {
 export function Logo({ placement: _placement = "aside" }: LogoProps = {}) {
   void _placement;
   return (
-    <span
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: "0.5rem",
-        fontWeight: 600,
-        color: "var(--shell-text)",
-        whiteSpace: "nowrap",
-      }}
-    >
-      <span>Material Tailwind React</span>
+    <span className="inline-flex items-center whitespace-nowrap text-base font-semibold tracking-normal text-[var(--shell-heading)]">
+      Material Tailwind React
     </span>
   );
 }
