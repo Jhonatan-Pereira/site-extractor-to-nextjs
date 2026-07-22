@@ -1,0 +1,91 @@
+/* admin-shell.tokens.css — gerado por ui-template-admin-shell-to-nextjs */
+
+:root {
+  --shell-aside-w-expanded: 260px;
+  --shell-aside-w-mini: 68px;
+  --shell-topbar-h: 4rem;
+
+  --shell-bg: var(--background);
+  --shell-aside-bg: var(--sidebar);
+  --shell-aside-text: var(--sidebar-foreground);
+  --shell-topbar-bg: color-mix(in oklab, var(--background) 80%, transparent);
+  --shell-topbar-text: var(--foreground);
+  --shell-border: var(--border);
+  --shell-text: var(--foreground);
+
+  --shell-font-family:
+    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --shell-font-size-base: 16px;
+
+  --shell-bp-md: 640px;
+  --shell-bp-lg: 1024px;
+  --shell-menu-bp: 1024px;
+
+  --shell-aside-header-pt: 0rem;
+  --shell-aside-header-pb: 0rem;
+  --shell-aside-header-px-expanded: 1rem;
+  --shell-aside-header-px-mini: 1rem;
+  --shell-aside-header-gap: 0.75rem;
+  --shell-aside-header-align: center;
+
+  --shell-topbar-px: 1rem;
+  --shell-topbar-py: 0rem;
+  --shell-topbar-gap: 0.75rem;
+  --shell-topbar-outer-px: 1rem;
+  --shell-topbar-toggle-mr: 0rem;
+  --shell-topbar-inner-border: 1px solid var(--shell-border);
+
+  --shell-main-px: 1rem;
+  --shell-main-py: 1rem;
+  --shell-main-gap: 1rem;
+  --shell-main-max-w: none;
+
+  --shell-menu-toggle-mobile-w: 2rem;
+  --shell-menu-toggle-mobile-h: 2rem;
+  --shell-menu-toggle-mobile-padding: 0;
+  --shell-menu-toggle-mobile-bg: transparent;
+  --shell-menu-toggle-mobile-bg-hover: var(--accent);
+  --shell-menu-toggle-mobile-border: 1px solid transparent;
+  --shell-menu-toggle-mobile-radius: 0.5rem;
+  --shell-menu-toggle-mobile-color: var(--muted-foreground);
+
+  --shell-menu-toggle-desktop-w: 1.5rem;
+  --shell-menu-toggle-desktop-h: 1.5rem;
+  --shell-menu-toggle-desktop-padding: 0;
+  --shell-menu-toggle-desktop-bg: var(--sidebar);
+  --shell-menu-toggle-desktop-bg-hover: var(--sidebar-accent);
+  --shell-menu-toggle-desktop-border: 1px solid var(--sidebar-border);
+  --shell-menu-toggle-desktop-radius: 9999px;
+  --shell-menu-toggle-desktop-color: color-mix(
+    in oklab,
+    var(--sidebar-foreground) 50%,
+    transparent
+  );
+}
+
+@media (min-width: 640px) {
+  :root {
+    --shell-topbar-px: 1.5rem;
+    --shell-main-px: 1.5rem;
+    --shell-main-py: 1.5rem;
+  }
+}
+
+.admin-shell-mobile-toggle {
+  display: inline-flex;
+}
+
+.admin-shell-desktop-toggle {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .admin-shell-mobile-toggle {
+    display: none;
+  }
+
+  .admin-shell-desktop-toggle {
+    display: inline-flex;
+  }
+}
