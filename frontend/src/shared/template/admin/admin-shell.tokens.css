@@ -1,0 +1,69 @@
+/* admin-shell.tokens.css — gerado por ui-template-admin-shell-to-nextjs
+ * Tokens estruturais do shell. Não alterar manualmente; re-rodar a skill se o template mudar.
+ */
+
+:root {
+  --shell-aside-w-expanded: 18rem;
+  --shell-aside-w-mini: 0px;
+  --shell-topbar-h: auto;
+  --shell-footer-h: 3rem;
+
+  --shell-bg: rgb(249 250 251 / 0.5);
+  --shell-aside-bg: #ffffff;
+  --shell-aside-text: rgb(15 23 42);
+  --shell-topbar-bg: transparent;
+  --shell-topbar-text: rgb(255 255 255);
+  --shell-footer-bg: transparent;
+  --shell-border: rgb(236 239 241);
+  --shell-text: rgb(15 23 42);
+
+  --shell-font-family: Roboto, sans-serif;
+  --shell-font-size-base: 16px;
+
+  --shell-bp-md: 720px;
+  --shell-bp-lg: 960px;
+
+  --shell-aside-header-pt: 1.5rem;
+  --shell-aside-header-pb: 1.5rem;
+  --shell-aside-header-px-expanded: 2rem;
+  --shell-aside-header-px-mini: 2rem;
+  --shell-aside-header-gap: 0rem;
+  --shell-aside-header-align: center;
+
+  --shell-menu-toggle-w: 2.5rem;
+  --shell-menu-toggle-h: 2.5rem;
+  --shell-menu-toggle-padding: 0px;
+  --shell-menu-toggle-bg: transparent;
+  --shell-menu-toggle-bg-hover: rgb(96 125 139 / 0.1);
+  --shell-menu-toggle-border: 1px solid transparent;
+  --shell-menu-toggle-radius: 0.5rem;
+  --shell-menu-toggle-color: rgb(96 125 139);
+
+  --shell-topbar-px: 0px;
+  --shell-topbar-py: 0.25rem;
+  --shell-topbar-gap: 0px;
+  --shell-topbar-outer-px: 1rem;
+  --shell-topbar-toggle-mr: 0px;
+  --shell-topbar-inner-border: 0 solid transparent;
+
+  --shell-menu-bp: 1140px;
+
+  --shell-main-px: 1rem;
+  --shell-main-py: 1rem;
+  --shell-main-gap: 1.5rem;
+  --shell-main-max-w: 1320px;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --shell-main-px: 1rem;
+    --shell-main-py: 1rem;
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --shell-main-px: 1rem;
+    --shell-main-py: 1rem;
+  }
+}

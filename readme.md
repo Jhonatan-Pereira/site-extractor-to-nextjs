@@ -10,3 +10,8 @@
 ```sh
 /config-project-frontend criar um projeto na pasta frontend
 ```
+
+#### Gerar template admin para nextjs
+```sh
+/ui-template-admin-shell-to-nextjs para o template sites/demos.creative-tim.com no projeto @frontend
+```

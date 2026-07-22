@@ -1,3 +1,4 @@
+@import "../shared/template/admin/admin-shell.tokens.css";
 @import "tailwindcss";
 
 :root {
