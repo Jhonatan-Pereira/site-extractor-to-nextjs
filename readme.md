@@ -6,7 +6,13 @@
 use o mcp site-extractor para extrair o site https://demos.creative-tim.com/material-tailwind-dashboard-react no modo recursivo
 ```
 
-### SKILLS
+### SKILL PRINCIPAL
+#### Executar todos
+```sh
+/ui-template-admin-all-to-nextjs migrar template sites/demo.tailadmin.com para o projeto @frontend
+```
+
+### SKILL SECUNDÁRIA
 #### Extrair um site
 ```sh
 /site-extractor-download
